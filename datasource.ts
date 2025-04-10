@@ -1,4 +1,4 @@
-import '@/config/dotenv'
+import '@environment'
 import 'reflect-metadata'
 import { DataSource } from 'typeorm'
 
