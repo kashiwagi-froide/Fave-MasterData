@@ -8,6 +8,7 @@
     "migration:revert": "tsx $npm_config_typeorm_cli migration:revert -d datasource.ts"
   },
   "dependencies": {
+    "@node-rs/argon2": "^2.0.2",
     "mysql2": "^3.14.0",
     "reflect-metadata": "^0.2.2",
     "typeorm": "^0.3.21"
