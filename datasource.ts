@@ -11,7 +11,7 @@ export const dbDataSource = new DataSource({
   database: process.env.DB_NAME,
   synchronize: false,
   logging: true,
-  entities: [__dirname + '/entities/*.ts'],
+  entities: [__dirname + '/entities/*.{ts,js}'],
   migrations: [__dirname + '/migrations/*.ts'],
   migrationsTableName: '__migrations',
 })
