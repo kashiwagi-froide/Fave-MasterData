@@ -2,6 +2,8 @@ import '@environment'
 import 'reflect-metadata'
 import { DataSource } from 'typeorm'
 
+const __dirname = import.meta.dirname
+
 export const dbDataSource = new DataSource({
   type: 'mysql',
   host: process.env.DB_HOST,
