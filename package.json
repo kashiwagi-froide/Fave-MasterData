@@ -2,6 +2,7 @@
   "name": "fave-database",
   "version": "0.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "migration:generate": "tsx $npm_config_typeorm_cli migration:generate -d datasource.ts -p migrations/$npm_config_name",
     "migration:run": "tsx $npm_config_typeorm_cli migration:run -d datasource.ts",

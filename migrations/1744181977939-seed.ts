@@ -11,5 +11,6 @@ export class Seed1744181977939 implements MigrationInterface {
     `)
   }
 
+  //@ts-ignore TS6133
   public async down(queryRunner: QueryRunner): Promise<void> {}
 }
