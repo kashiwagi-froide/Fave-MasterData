@@ -1,0 +1,93 @@
+import { ProductionLine } from '@/database/commons/schemas'
+import { Column, CreateDateColumn, DeleteDateColumn, Entity, Index, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm'
+
+/**
+ * ユーザー:建物管理Entity
+ */
+@Entity({ name: 'user_buildings', database: process.env.DB_NAME, comment: 'ユーザー:建物管理' })
+export class UserBuildingEntity {
+  @PrimaryGeneratedColumn({ type: 'int', unsigned: true, comment: 'ID' })
+  id!: number
+
+  /**
+   * ユーザーID
+   */
+  @Index()
+  @Column({ name: 'user_id', type: 'int', unsigned: true, comment: 'ユーザーID' })
+  userId!: number
+
+  /**
+   * 建物MID
+   */
+  @Column({ name: 'building_mid', type: 'varchar', length: 64, comment: '建物MID' })
+  buildingMid!: string
+
+  /**
+   * 配置X座標
+   */
+  @Column({ name: 'position_x', type: 'smallint', unsigned: true, comment: '配置X座標' })
+  positionX!: number
+
+  /**
+   * 配置Y座標
+   */
+  @Column({ name: 'position_y', type: 'smallint', unsigned: true, comment: '配置Y座標' })
+  positionY!: number
+
+  /**
+   * 建物Lv(0=建設中)
+   */
+  @Column({ name: 'level', type: 'tinyint', unsigned: true, comment: '建物Lv(0=建設中)' })
+  level!: number
+
+  /**
+   * 発注スロット拡張Lv(有償)
+   */
+  @Column({ name: 'order_slot_level', type: 'tinyint', unsigned: true, default: 0, comment: '発注スロット拡張Lv(有償)' })
+  orderSlotLevel!: number
+
+  /**
+   * 建設完了日時
+   */
+  @Column({ name: 'finish_at', type: 'datetime', comment: '建設完了日時' })
+  finishAt!: Date
+
+  /**
+   * 完成フラグ
+   */
+  @Column({ name: 'completed', type: 'tinyint', unsigned: true, default: 0, comment: '完成フラグ' })
+  completed!: number
+
+  /**
+   * 収納フラグ
+   */
+  @Column({ name: 'stored', type: 'tinyint', unsigned: true, default: 0, comment: '収納フラグ' })
+  stored!: number
+
+  /**
+   * お気に入りフラグ
+   */
+  @Column({ name: 'favorite', type: 'tinyint', unsigned: true, default: 0, comment: 'お気に入りフラグ' })
+  favorite!: number
+
+  /**
+   * 破棄日時
+   */
+  @Column({ name: 'disposed_at', type: 'datetime', nullable: true, default: null, comment: '破棄日時' })
+  disposedAt!: Date | null
+
+  /**
+   * 生産ラインの配列
+   */
+  @Column({ name: 'production_lines', type: 'json', default: '[]', comment: '生産ラインの配列' })
+  productionLines!: ProductionLine[]
+
+  @CreateDateColumn({ name: 'created_at' })
+  createdAt!: Date
+
+  @UpdateDateColumn({ name: 'updated_at' })
+  updatedAt!: Date
+
+  @DeleteDateColumn({ name: 'deleted_at' })
+  deletedAt!: Date | null
+}

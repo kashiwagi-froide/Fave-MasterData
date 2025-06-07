@@ -45,7 +45,7 @@ export class UserIdolEntity {
    * 最終テンション上昇日時
    */
   @Column({ name: 'last_tension_up_at', type: 'datetime', nullable: true, comment: '最終テンション上昇日時' })
-  lastTensionUpAt?: Date | null
+  lastTensionUpAt!: Date | null
 
   /**
    * ファン数
@@ -59,21 +59,12 @@ export class UserIdolEntity {
   @Column({ name: 'real_image', type: 'tinyint', unsigned: true, default: 0, comment: '実写化フラグ' })
   realImage!: boolean
 
-  /**
-   * 作成日時
-   */
   @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date
 
-  /**
-   * 更新日時
-   */
-  @UpdateDateColumn({ name: 'updated_at', nullable: true })
-  updatedAt?: Date | null
+  @UpdateDateColumn({ name: 'updated_at' })
+  updatedAt!: Date
 
-  /**
-   * 削除日時
-   */
-  @DeleteDateColumn({ name: 'deleted_at', nullable: true })
-  deletedAt?: Date | null
+  @DeleteDateColumn({ name: 'deleted_at' })
+  deletedAt!: Date | null
 }

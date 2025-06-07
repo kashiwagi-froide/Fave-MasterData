@@ -1,0 +1,102 @@
+/**
+ * 内容
+ */
+export interface Content {
+  /** 種別 */
+  type: number
+  /** 対象ID */
+  sourceId: string
+  /** 数量 */
+  value: number
+}
+
+/**
+ * 編成アイドル情報
+ */
+export interface Idol {
+  /** アイドル枠index */
+  index: number
+  /** アイドルMID */
+  idolMid: string
+  /** アイドル衣装MID */
+  costumeMid: string
+  /** アイドル目のカラーMID */
+  eyeColorMid: string
+}
+
+/**
+ * ゲームオプション
+ */
+export interface GameOption {
+  /** BGM音量 */
+  volumeBgm: number
+  /** SE音量 */
+  volumeSe: number
+  /** ボイス音量 */
+  volumeVoice: number
+  /** 課金アラート */
+  purchaseAlert: boolean
+  /** グラフィック設定 */
+  graphic: number
+  /** ライブ回数回復通知 */
+  notificationRecovery: boolean
+  /** 建設完了通知 */
+  notificationBuild: boolean
+  /** 作業完了通知 */
+  notificationOperation: boolean
+}
+
+/**
+ * ライブオプション
+ */
+export interface LiveOption {
+  /** グラフィック設定 */
+  graphic: number
+  /** BGM音量 */
+  volumeBgm: number
+  /** SE音量 */
+  volumeSe: number
+  /** スコア表示 */
+  displayScore: boolean
+  /** 最注目アイドル表示 */
+  displayMostAttentionIdol: boolean
+  /** アクティブライン表示 */
+  displayActiveLine: boolean
+  /** 歌詞表示 */
+  displayLyrics: boolean
+}
+
+/**
+ * 現在挑戦中のライブ情報
+ */
+export interface CurrentLive {
+  /** 楽曲MID */
+  songMid: string
+  /** パーティIndex */
+  partyIndex: number
+  /** 開始日時 */
+  startAt: string
+  /** パーティのアイドル毎のスコアリスト */
+  scores: number[]
+}
+
+/**
+ * 生産ライン情報
+ */
+export interface ProductionLine {
+  slotNumber: number
+  productMid: string
+  finishAt: string
+}
+
+/**
+ * 突発タイムセール
+ */
+export interface PopupTimeSale {
+  /** ユーザー:建物管理ID */
+  userBuildingId: number
+  /** 発注アイテムIndex */
+  marketProductIndex: number
+  /** セール終了日時 */
+  finishAt: string
+}

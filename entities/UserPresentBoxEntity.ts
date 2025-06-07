@@ -21,11 +21,8 @@ export class UserPresentBoxEntity {
    * 受取日時
    */
   @Column({ name: 'received_at', type: 'datetime', nullable: true, comment: '受取日時' })
-  receivedAt?: Date | null
+  receivedAt!: Date | null
 
-  /**
-   * 作成日時
-   */
-  @CreateDateColumn({ name: 'created_at', comment: '作成日時' })
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date
 }

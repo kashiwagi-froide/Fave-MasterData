@@ -41,21 +41,12 @@ export class UserQuestsTaskEntity {
   @Column({ name: 'received_paid', type: 'tinyint', unsigned: true, default: 0, comment: '有料枠獲得済フラグ' })
   receivedPaid!: boolean
 
-  /**
-   * 作成日時
-   */
-  @CreateDateColumn({ name: 'created_at', comment: '作成日時' })
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date
 
-  /**
-   * 更新日時
-   */
-  @UpdateDateColumn({ name: 'updated_at', nullable: true, comment: '更新日時' })
-  updatedAt?: Date | null
+  @UpdateDateColumn({ name: 'updated_at' })
+  updatedAt!: Date
 
-  /**
-   * 削除日時
-   */
-  @DeleteDateColumn({ name: 'deleted_at', nullable: true, comment: '削除日時' })
-  deletedAt?: Date | null
+  @DeleteDateColumn({ name: 'deleted_at' })
+  deletedAt!: Date | null
 }

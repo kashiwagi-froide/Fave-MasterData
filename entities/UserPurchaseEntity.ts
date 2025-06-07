@@ -1,13 +1,5 @@
+import { Platform, PlatformType } from '@/database/commons/enums'
 import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm'
-
-/**
- * プラットフォーム
- */
-export const Platform = {
-  GOOGLE: 'google',
-  APPLE: 'apple',
-} as const
-export type PlatformType = (typeof Platform)[keyof typeof Platform]
 
 /**
  * ユーザー:課金履歴
@@ -29,7 +21,7 @@ export class UserPurchaseEntity {
   /**
    * プラットフォーム
    */
-  @Column({ name: 'platform', type: 'enum', enum: ['google', 'apple'], comment: 'プラットフォーム' })
+  @Column({ name: 'platform', type: 'enum', enum: Object.values(Platform), comment: 'プラットフォーム' })
   platform!: PlatformType
 
   /**
@@ -56,21 +48,12 @@ export class UserPurchaseEntity {
   @Column({ name: 'receipt_hash', type: 'char', length: 64, unique: true, comment: 'レシートハッシュ値(重複チェック用)' })
   receiptHash!: string
 
-  /**
-   * 作成日時
-   */
-  @CreateDateColumn({ name: 'created_at', comment: '作成日時' })
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date
 
-  /**
-   * 更新日時
-   */
-  @UpdateDateColumn({ name: 'updated_at', nullable: true, comment: '更新日時' })
-  updatedAt?: Date | null
+  @UpdateDateColumn({ name: 'updated_at' })
+  updatedAt!: Date
 
-  /**
-   * 削除日時
-   */
-  @DeleteDateColumn({ name: 'deleted_at', nullable: true, comment: '削除日時' })
-  deletedAt?: Date | null
+  @DeleteDateColumn({ name: 'deleted_at' })
+  deletedAt!: Date | null
 }

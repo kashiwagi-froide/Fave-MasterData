@@ -1,13 +1,5 @@
+import { Content } from '@/database/commons/schemas'
 import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedColumn } from 'typeorm'
-
-/**
- * 受け取った報酬
- */
-export interface Content {
-  type: number
-  sourceId: string
-  value: number
-}
 
 /**
  * ユーザー：受取ログ
@@ -44,15 +36,9 @@ export class UserReceivedLogEntity {
   @Column({ name: 'received_at', type: 'datetime', comment: '受取日時' })
   receivedAt!: Date
 
-  /**
-   * 作成日時
-   */
-  @CreateDateColumn({ name: 'created_at', comment: '作成日時' })
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date
 
-  /**
-   * 削除日時
-   */
-  @DeleteDateColumn({ name: 'deleted_at', nullable: true, comment: '削除日時' })
-  deletedAt?: Date | null
+  @DeleteDateColumn({ name: 'deleted_at' })
+  deletedAt!: Date | null
 }

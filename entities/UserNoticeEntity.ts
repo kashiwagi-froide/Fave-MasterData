@@ -17,15 +17,9 @@ export class UserNoticeEntity {
   @PrimaryColumn({ name: 'notice_id', type: 'int', unsigned: true, comment: 'お知らせID' })
   noticeId!: number
 
-  /**
-   * 作成日時
-   */
   @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date
 
-  /**
-   * 削除日時
-   */
-  @DeleteDateColumn({ name: 'deleted_at', nullable: true })
-  deletedAt?: Date | null
+  @DeleteDateColumn({ name: 'deleted_at' })
+  deletedAt!: Date | null
 }

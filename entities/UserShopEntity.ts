@@ -23,21 +23,12 @@ export class UserShopEntity {
   @Column({ name: 'bought_count', type: 'mediumint', unsigned: true, default: 0, comment: '購入数' })
   boughtCount!: number
 
-  /**
-   * 作成日時
-   */
-  @CreateDateColumn({ name: 'created_at', comment: '作成日時' })
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date
 
-  /**
-   * 更新日時
-   */
-  @UpdateDateColumn({ name: 'updated_at', nullable: true, comment: '更新日時' })
-  updatedAt?: Date | null
+  @UpdateDateColumn({ name: 'updated_at' })
+  updatedAt!: Date
 
-  /**
-   * 削除日時
-   */
-  @DeleteDateColumn({ name: 'deleted_at', nullable: true, comment: '削除日時' })
-  deletedAt?: Date | null
+  @DeleteDateColumn({ name: 'deleted_at' })
+  deletedAt!: Date | null
 }

@@ -23,15 +23,9 @@ export class UserItemEntity {
   @Column({ name: 'value', type: 'mediumint', unsigned: true, comment: '数量' })
   value!: number
 
-  /**
-   * 作成日時
-   */
   @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date
 
-  /**
-   * 更新日時
-   */
-  @UpdateDateColumn({ name: 'updated_at', nullable: true })
-  updatedAt?: Date | null
+  @UpdateDateColumn({ name: 'updated_at' })
+  updatedAt!: Date
 }

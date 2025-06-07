@@ -1,64 +1,53 @@
-import { verify } from '@node-rs/argon2'
-import { BaseEntity, Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedColumn, Timestamp, UpdateDateColumn } from 'typeorm'
+import { Column, CreateDateColumn, DeleteDateColumn, Entity, Index, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm'
 
 /**
  * 管理者Entity
  */
 @Entity({ name: 'administrators', database: process.env.DB_NAME, comment: '管理者' })
-export class AdministratorEntity extends BaseEntity {
+export class AdministratorEntity {
+  /**
+   * ID
+   */
   @PrimaryGeneratedColumn({ type: 'int', unsigned: true, comment: 'ID' })
   id!: number
 
   /**
+   * 管理ツール役割ID
+   */
+  @Index()
+  @Column({ name: 'role_id', type: 'int', unsigned: true, comment: '管理ツール役割ID' })
+  roleId!: string
+
+  /**
    * ログインメールアドレス
    */
-  @Column({ name: 'email', type: 'varchar', length: 64, nullable: false, unique: true, comment: 'ログインメールアドレス' })
+  @Column({ name: 'email', type: 'varchar', length: 64, unique: true, comment: 'ログインメールアドレス' })
   email!: string
 
   /**
    * ログインパスワードハッシュ
    */
-  @Column({ name: 'password', type: 'varchar', length: 255, nullable: false, comment: 'ログインパスワードハッシュ' })
+  @Column({ name: 'password', type: 'varchar', length: 255, comment: 'ログインパスワードハッシュ' })
   password!: string
 
   /**
-   * 名前
+   * 管理者名
    */
-  @Column({ name: 'name', type: 'varchar', length: 32, nullable: false, comment: '名前' })
+  @Column({ name: 'name', type: 'varchar', length: 32, comment: '管理者名' })
   name!: string
 
   /**
-   * 作成日時
+   * 有効フラグ
    */
-  @CreateDateColumn({ name: 'created_at', nullable: false })
-  createdAt!: Timestamp
+  @Column({ name: 'enabled', type: 'tinyint', unsigned: true, comment: '有効フラグ' })
+  enabled!: number
 
-  /**
-   * 更新日時
-   */
-  @UpdateDateColumn({ name: 'updated_at', nullable: true })
-  updatedAt?: Timestamp | null
+  @CreateDateColumn({ name: 'created_at' })
+  createdAt!: Date
 
-  /**
-   * 削除日時
-   */
-  @DeleteDateColumn({ name: 'deleted_at', nullable: true })
-  deletedAt?: Timestamp | null
+  @UpdateDateColumn({ name: 'updated_at' })
+  updatedAt!: Date
 
-  /**
-   * 認証
-   * @param email
-   * @param password
-   * @returns
-   */
-  static async authenticate(email: string, password: string): Promise<number | null> {
-    const administrator = await this.findOne({ where: { email } })
-    if (administrator) {
-      const matched = await verify(administrator.password, `${process.env.PASSWORD_PEPPER}${password}`)
-      if (matched) {
-        return administrator.id
-      }
-    }
-    return null
-  }
+  @DeleteDateColumn({ name: 'deleted_at' })
+  deletedAt!: Date | null
 }

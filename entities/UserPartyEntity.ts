@@ -1,14 +1,5 @@
+import { Idol } from '@/database/commons/schemas'
 import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryColumn, UpdateDateColumn } from 'typeorm'
-
-/**
- * ライブ編成アイドル情報
- */
-export interface Idol {
-  index: number
-  idolMid: string
-  costumeMid: string
-  eyeColorMid: string
-}
 
 /**
  * ユーザー:ライブ編成
@@ -39,21 +30,12 @@ export class UserPartyEntity {
   @Column({ name: 'idols', type: 'json', comment: '編成アイドル情報の配列' })
   idols!: Idol[]
 
-  /**
-   * 作成日時
-   */
   @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date
 
-  /**
-   * 更新日時
-   */
-  @UpdateDateColumn({ name: 'updated_at', nullable: true })
-  updatedAt?: Date | null
+  @UpdateDateColumn({ name: 'updated_at' })
+  updatedAt!: Date
 
-  /**
-   * 削除日時
-   */
-  @DeleteDateColumn({ name: 'deleted_at', nullable: true })
-  deletedAt?: Date | null
+  @DeleteDateColumn({ name: 'deleted_at' })
+  deletedAt!: Date | null
 }
