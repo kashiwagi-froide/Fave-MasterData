@@ -1,3 +1,4 @@
+import { AdminPermissionType } from '@/database/commons/enums'
 import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm'
 
 /**
@@ -21,7 +22,7 @@ export class AdministratorRoleEntity {
    * 権限Key(システム定義)の配列
    */
   @Column({ name: 'permissions', type: 'json', comment: '権限Key(システム定義)の配列' })
-  permissions!: string[]
+  permissions!: AdminPermissionType[]
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date

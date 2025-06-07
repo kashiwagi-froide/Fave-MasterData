@@ -27,7 +27,7 @@ export class NoticeEntity {
   /**
    * 種別
    */
-  @Column({ name: 'type', type: 'enum', enum: Object.values(NoticeKind), length: 255, comment: '種別' })
+  @Column({ name: 'type', type: 'enum', enum: Object.values(NoticeKind), comment: '種別' })
   type!: NoticeKindType
 
   /**

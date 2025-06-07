@@ -34,3 +34,23 @@ export const OS = {
   IOS: 'ios',
 } as const
 export type OSType = (typeof OS)[keyof typeof OS]
+
+/**
+ * 管理ツール権限
+ */
+export const AdminPermission = {
+  ACCOUNT_READ: 'accountRead',
+  ACCOUNT_WRITE: 'accountWrite',
+  CONTACT_READ: 'contactRead',
+  CONTACT_REPLY: 'contactReply',
+  MAINTENANCE_READ: 'maintenanceRead',
+  MAINTENANCE_WRITE: 'maintenanceWrite',
+  NOTICE_READ: 'noticeRead',
+  NOTICE_WRITE: 'noticeWrite',
+  PRESENT_BOX_READ: 'presentBoxRead',
+  PRESENT_BOX_WRITE: 'presentBoxWrite',
+  USER_READ: 'userRead',
+  VERSION_READ: 'versionRead',
+  VERSION_WRITE: 'versionWrite',
+} as const
+export type AdminPermissionType = (typeof AdminPermission)[keyof typeof AdminPermission]
