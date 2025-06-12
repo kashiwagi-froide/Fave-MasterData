@@ -77,6 +77,12 @@ export class UserEntity {
   coin!: number
 
   /**
+   * 総獲得コイン
+   */
+  @Column({ name: 'coin_total', type: 'int', unsigned: true, default: 0, comment: '総獲得コイン' })
+  coinTotal!: number
+
+  /**
    * 所持キャッシュ(無料)
    */
   @Column({ name: 'cash_free', type: 'int', unsigned: true, default: 0, comment: '所持キャッシュ(無料)' })
@@ -117,6 +123,12 @@ export class UserEntity {
    */
   @Column({ name: 'tutorial', type: 'tinyint', unsigned: true, default: 0, comment: 'チュートリアル状況' })
   tutorial!: number
+
+  /**
+   * 最終ログイン日時
+   */
+  @Column({ name: 'last_login_date', type: 'datetime', default: () => 'CURRENT_TIMESTAMP', comment: '最終ログイン日時' })
+  lastLoginDate!: Date
 
   /**
    * ログイン総数
