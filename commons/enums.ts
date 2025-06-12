@@ -2,9 +2,9 @@
  * お知らせ種別
  */
 export const NoticeKind = {
-  UPDATE: 'update',
-  CAMPAIGN: 'campaign',
-  ISSUE: 'issue',
+  Update: 'update',
+  Campaign: 'campaign',
+  Issue: 'issue',
 } as const
 export type NoticeKindType = (typeof NoticeKind)[keyof typeof NoticeKind]
 
@@ -12,8 +12,8 @@ export type NoticeKindType = (typeof NoticeKind)[keyof typeof NoticeKind]
  * ユーザー状態
  */
 export const UserStatus = {
-  ACTIVE: 'active',
-  BAN: 'ban',
+  Active: 'active',
+  Ban: 'ban',
 } as const
 export type UserStatusType = (typeof UserStatus)[keyof typeof UserStatus]
 
@@ -21,8 +21,8 @@ export type UserStatusType = (typeof UserStatus)[keyof typeof UserStatus]
  * プラットフォーム
  */
 export const Platform = {
-  GOOGLE: 'google',
-  APPLE: 'apple',
+  Google: 'google',
+  Apple: 'apple',
 } as const
 export type PlatformType = (typeof Platform)[keyof typeof Platform]
 
@@ -30,27 +30,37 @@ export type PlatformType = (typeof Platform)[keyof typeof Platform]
  * OSの種類
  */
 export const OS = {
-  ANDROID: 'android',
+  Android: 'android',
   IOS: 'ios',
 } as const
 export type OSType = (typeof OS)[keyof typeof OS]
 
 /**
+ * タスクの種類
+ */
+export const Task = {
+  TownAdvancement: 'townAdvancement',
+  TownRequest: 'townRequest',
+  IdolRequest: 'idolRequest',
+}
+export type TaskType = (typeof Task)[keyof typeof Task]
+
+/**
  * 管理ツール権限
  */
 export const AdminPermission = {
-  ACCOUNT_READ: 'accountRead',
-  ACCOUNT_WRITE: 'accountWrite',
-  CONTACT_READ: 'contactRead',
-  CONTACT_REPLY: 'contactReply',
-  MAINTENANCE_READ: 'maintenanceRead',
-  MAINTENANCE_WRITE: 'maintenanceWrite',
-  NOTICE_READ: 'noticeRead',
-  NOTICE_WRITE: 'noticeWrite',
-  PRESENT_BOX_READ: 'presentBoxRead',
-  PRESENT_BOX_WRITE: 'presentBoxWrite',
-  USER_READ: 'userRead',
-  VERSION_READ: 'versionRead',
-  VERSION_WRITE: 'versionWrite',
+  AccountRead: 'accountRead',
+  AccountWrite: 'accountWrite',
+  ContactRead: 'contactRead',
+  ContactReply: 'contactReply',
+  MaintenanceRead: 'maintenanceRead',
+  MaintenanceWrite: 'maintenanceWrite',
+  NoticeRead: 'noticeRead',
+  NoticeWrite: 'noticeWrite',
+  PresentBoxRead: 'presentBoxRead',
+  PresentBoxWrite: 'presentBoxWrite',
+  UserRead: 'userRead',
+  VersionRead: 'versionRead',
+  VersionWrite: 'versionWrite',
 } as const
 export type AdminPermissionType = (typeof AdminPermission)[keyof typeof AdminPermission]

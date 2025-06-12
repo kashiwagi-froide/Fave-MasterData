@@ -1,3 +1,4 @@
+import { Task, TaskType } from '@/database/commons/enums'
 import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryColumn, UpdateDateColumn } from 'typeorm'
 
 /**
@@ -10,6 +11,12 @@ export class UserTaskEntity {
    */
   @PrimaryColumn({ name: 'user_id', type: 'int', unsigned: true, comment: 'ユーザーID' })
   userId!: number
+
+  /**
+   * タスク種別
+   */
+  @PrimaryColumn({ name: 'type', type: 'enum', enum: Object.values(Task), comment: 'タスク種別' })
+  type!: TaskType
 
   /**
    * タスクMID
