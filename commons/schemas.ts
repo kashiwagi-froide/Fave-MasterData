@@ -43,6 +43,8 @@ export interface GameOption {
   /** 建設完了通知 */
   notificationBuild: boolean
   /** 作業完了通知 */
+  notificationWork: boolean
+  /** 運営からの通知 */
   notificationOperation: boolean
 }
 
@@ -59,7 +61,7 @@ export interface LiveOption {
   /** スコア表示 */
   displayScore: boolean
   /** 最注目アイドル表示 */
-  displayMostAttentionIdol: boolean
+  displayMostAttention: boolean
   /** アクティブライン表示 */
   displayActiveLine: boolean
   /** 歌詞表示 */
