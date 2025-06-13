@@ -16,7 +16,7 @@ export class AdministratorEntity {
    */
   @Index()
   @Column({ name: 'role_id', type: 'int', unsigned: true, comment: '管理ツール役割ID' })
-  roleId!: string
+  roleId!: number
 
   /**
    * ログインメールアドレス

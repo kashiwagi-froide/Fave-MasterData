@@ -59,6 +59,8 @@ export const AdminPermission = {
   NoticeWrite: 'noticeWrite',
   PresentBoxRead: 'presentBoxRead',
   PresentBoxWrite: 'presentBoxWrite',
+  ShopRead: 'shopRead',
+  ShopWrite: 'shopWrite',
   UserRead: 'userRead',
   VersionRead: 'versionRead',
   VersionWrite: 'versionWrite',
