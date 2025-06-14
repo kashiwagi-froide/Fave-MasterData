@@ -56,19 +56,19 @@ export class UserBuildingEntity {
    * 完成フラグ
    */
   @Column({ name: 'completed', type: 'tinyint', unsigned: true, default: 0, comment: '完成フラグ' })
-  completed!: number
+  completed!: boolean
 
   /**
    * 収納フラグ
    */
   @Column({ name: 'stored', type: 'tinyint', unsigned: true, default: 0, comment: '収納フラグ' })
-  stored!: number
+  stored!: boolean
 
   /**
    * お気に入りフラグ
    */
   @Column({ name: 'favorite', type: 'tinyint', unsigned: true, default: 0, comment: 'お気に入りフラグ' })
-  favorite!: number
+  favorite!: boolean
 
   /**
    * 破棄日時
