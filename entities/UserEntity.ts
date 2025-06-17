@@ -56,7 +56,7 @@ export class UserEntity {
    * ホームアバター表示
    */
   @Column({ name: 'avatar_visible', type: 'tinyint', unsigned: true, default: 1, comment: 'ホームアバター表示' })
-  homeAvatarDisplay!: number
+  homeAvatarDisplay!: boolean
 
   /**
    * 背景MID
@@ -127,7 +127,7 @@ export class UserEntity {
   /**
    * 最終ログイン日時
    */
-  @Column({ name: 'last_login_date', type: 'datetime', default: () => 'CURRENT_TIMESTAMP', comment: '最終ログイン日時' })
+  @Column({ name: 'last_login_date', type: 'datetime', nullable: true, default: null, comment: '最終ログイン日時' })
   lastLoginDate!: Date
 
   /**
@@ -151,7 +151,7 @@ export class UserEntity {
   /**
    * 生年月日
    */
-  @Column({ name: 'birthday', type: 'date', comment: '生年月日' })
+  @Column({ name: 'birthday', type: 'date', nullable: true, default: null, comment: '生年月日' })
   birthday!: Date
 
   /**
