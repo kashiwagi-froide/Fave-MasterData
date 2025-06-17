@@ -33,7 +33,7 @@ export class MaintenanceEntity {
    * 有効フラグ
    */
   @Column({ name: 'enabled', type: 'tinyint', unsigned: true, comment: '有効フラグ' })
-  enabled!: number
+  enabled!: boolean
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date
