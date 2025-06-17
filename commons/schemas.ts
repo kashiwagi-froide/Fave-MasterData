@@ -22,6 +22,12 @@ export interface Idol {
   costumeMid: string
   /** アイドル目のカラーMID */
   eyeColorMid: string
+  /** アイドル髪のカラーMID */
+  hairColorMid: string
+  /** アイドル装飾品MID */
+  accessoryMid: string
+  /** アイドルエモートMID */
+  emoteMid?: string
 }
 
 /**
