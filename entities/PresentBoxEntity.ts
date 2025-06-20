@@ -10,7 +10,7 @@ export class PresentBoxEntity {
    * ID
    */
   @PrimaryGeneratedColumn({ type: 'int', unsigned: true, comment: 'ID' })
-  id!: string
+  id!: number
 
   /**
    * タイトル
