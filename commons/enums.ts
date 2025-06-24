@@ -42,6 +42,7 @@ export const Task = {
   TownAdvancement: 'townAdvancement',
   TownRequest: 'townRequest',
   IdolRequest: 'idolRequest',
+  DailyQuest: 'dailyQuest',
 }
 export type TaskType = (typeof Task)[keyof typeof Task]
 
