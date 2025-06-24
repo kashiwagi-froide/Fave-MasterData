@@ -1,4 +1,4 @@
-import { ProductionLine } from '@/database/commons/schemas'
+import { Order, ProductionLine } from '@/database/commons/schemas'
 import { Column, CreateDateColumn, DeleteDateColumn, Entity, Index, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm'
 
 /**
@@ -81,6 +81,12 @@ export class UserBuildingEntity {
    */
   @Column({ name: 'production_lines', type: 'json', comment: '生産ラインの配列' })
   productionLines!: ProductionLine[]
+
+  /**
+   * オーダー販売
+   */
+  @Column({ name: 'orders', type: 'json', nullable: true, default: null, comment: 'オーダー販売' })
+  orders!: Order[] | null
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date

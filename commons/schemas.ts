@@ -108,3 +108,21 @@ export interface PopupTimeSale {
   /** セール終了日時 */
   finishAt: string
 }
+
+/**
+ * 納品アイテム
+ */
+export interface DeliveryItem {
+  /** 納品アイテムMID */
+  itemMid: string
+  /** 納品アイテムの数量 */
+  value: number
+}
+
+/**
+ * オーダー販売情報
+ */
+export interface Order {
+  /** アイテム情報 */
+  deliveries: DeliveryItem[]
+}

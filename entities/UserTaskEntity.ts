@@ -1,4 +1,5 @@
 import { Task, TaskType } from '@/database/commons/enums'
+import { DeliveryItem } from '@/database/commons/schemas'
 import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryColumn, UpdateDateColumn } from 'typeorm'
 
 /**
@@ -29,6 +30,12 @@ export class UserTaskEntity {
    */
   @Column({ name: 'value', type: 'int', unsigned: true, default: 0, comment: '進捗数' })
   value!: number
+
+  /**
+   * 納品タスクのアイテム情報
+   */
+  @Column({ name: 'deliveries', type: 'json', nullable: true, comment: '納品タスクのアイテム情報' })
+  deliveries!: DeliveryItem[] | null
 
   /**
    * 獲得済フラグ
