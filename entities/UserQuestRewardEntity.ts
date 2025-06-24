@@ -1,10 +1,10 @@
 import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryColumn, UpdateDateColumn } from 'typeorm'
 
 /**
- * ユーザー:シーズンパスクエスト
+ * ユーザー:シーズンパス報酬
  */
-@Entity({ name: 'user_quests_tasks', comment: 'ユーザー:シーズンパスクエスト' })
-export class UserQuestsTaskEntity {
+@Entity({ name: 'user_quest_rewards', comment: 'ユーザー:シーズンパス報酬' })
+export class UserQuestRewardEntity {
   /**
    * ユーザーID
    */
@@ -22,12 +22,6 @@ export class UserQuestsTaskEntity {
    */
   @PrimaryColumn({ name: 'quest_task_mid', type: 'char', length: 64, comment: 'クエストタスクMID' })
   questTaskMid!: string
-
-  /**
-   * 進捗数
-   */
-  @Column({ name: 'value', type: 'int', unsigned: true, default: 0, comment: '進捗数' })
-  value!: number
 
   /**
    * 無料枠獲得済フラグ
