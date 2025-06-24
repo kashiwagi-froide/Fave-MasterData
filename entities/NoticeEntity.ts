@@ -10,7 +10,7 @@ export class NoticeEntity {
    * ID
    */
   @PrimaryGeneratedColumn({ type: 'int', unsigned: true, comment: 'ID' })
-  id!: string
+  id!: number
 
   /**
    * タイトル
