@@ -54,6 +54,18 @@ export class UserIdolEntity {
   fanCount!: number
 
   /**
+   * プレゼント要求に応えた回数
+   */
+  @Column({ name: 'request_present_count', type: 'smallint', unsigned: true, default: 0, comment: 'プレゼント要求に応えた回数' })
+  requestPresentCount!: number
+
+  /**
+   * ライブでMVPを獲得した回数
+   */
+  @Column({ name: 'mvp_count', type: 'smallint', unsigned: true, default: 0, comment: 'ライブでMVPを獲得した回数' })
+  mvpCount!: number
+
+  /**
    * 実写化フラグ
    */
   @Column({ name: 'real_image', type: 'tinyint', unsigned: true, default: 0, comment: '実写化フラグ' })
