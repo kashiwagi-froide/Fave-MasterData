@@ -63,6 +63,7 @@ export const AdminPermission = {
   ShopRead: 'shopRead',
   ShopWrite: 'shopWrite',
   UserRead: 'userRead',
+  UserWrite: 'userWrite',
   VersionRead: 'versionRead',
   VersionWrite: 'versionWrite',
 } as const
