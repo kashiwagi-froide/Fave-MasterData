@@ -127,8 +127,8 @@ export class UserEntity {
   /**
    * 最終ログイン日時
    */
-  @Column({ name: 'last_login_date', type: 'datetime', nullable: true, default: null, comment: '最終ログイン日時' })
-  lastLoginDate!: Date
+  @Column({ name: 'last_logged_in_at', type: 'datetime', nullable: true, default: null, comment: '最終ログイン日時' })
+  lastLoggedInAt!: Date
 
   /**
    * ログイン総数
