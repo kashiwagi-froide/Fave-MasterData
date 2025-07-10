@@ -9,7 +9,7 @@ export class MaintenanceEntity {
    * ID
    */
   @PrimaryGeneratedColumn({ type: 'int', unsigned: true, comment: 'ID' })
-  id!: string
+  id!: number
 
   /**
    * 開始日時
