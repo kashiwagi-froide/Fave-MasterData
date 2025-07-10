@@ -9,7 +9,7 @@ export class ContactEntity {
    * ID
    */
   @PrimaryGeneratedColumn({ type: 'int', unsigned: true, comment: 'ID' })
-  id!: string
+  id!: number
 
   /**
    * ユーザーID
