@@ -48,6 +48,18 @@ export class UserIdolEntity {
   lastTensionUpAt!: Date | null
 
   /**
+   * 要求プレゼントアイテムMID
+   */
+  @Column({ name: 'request_present_item_mid', type: 'char', length: 64, nullable: true, comment: '要求プレゼントアイテムMID' })
+  requestPresentItemMid!: string | null
+
+  /**
+   * 最終プレゼント要求達成日時
+   */
+  @Column({ name: 'last_request_present_at', type: 'datetime', nullable: true, comment: '最終プレゼント要求達成日時' })
+  lastRequestPresentAt!: Date | null
+
+  /**
    * ファン数
    */
   @Column({ name: 'fan_count', type: 'mediumint', unsigned: true, default: 0, comment: 'ファン数' })
