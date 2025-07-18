@@ -115,7 +115,7 @@ export interface PopupTimeSale {
 export interface DeliveryItem {
   /** 納品アイテムMID */
   itemMid: string
-  /** 納品アイテムの数量 */
+  /** 納品数 */
   value: number
 }
 
@@ -123,6 +123,14 @@ export interface DeliveryItem {
  * オーダー販売情報
  */
 export interface Order {
+  /** 顧客MID */
+  customerMid: string
   /** アイテム情報 */
   deliveries: DeliveryItem[]
+  /** レア顧客 */
+  rare: boolean
+  /** 納品日時 */
+  finishAt: string | null
+  /** リロード日時 */
+  reloadAt: string | null
 }

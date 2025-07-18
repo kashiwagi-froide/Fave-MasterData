@@ -79,13 +79,13 @@ export class UserBuildingEntity {
   /**
    * 生産ラインの配列
    */
-  @Column({ name: 'production_lines', type: 'json', comment: '生産ラインの配列' })
-  productionLines!: ProductionLine[]
+  @Column({ name: 'production_lines', type: 'json', nullable: true, comment: '生産ラインの配列' })
+  productionLines!: ProductionLine[] | null
 
   /**
    * オーダー販売
    */
-  @Column({ name: 'orders', type: 'json', nullable: true, default: null, comment: 'オーダー販売' })
+  @Column({ name: 'orders', type: 'json', nullable: true, comment: 'オーダー販売' })
   orders!: Order[] | null
 
   @CreateDateColumn({ name: 'created_at' })
