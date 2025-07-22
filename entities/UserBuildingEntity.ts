@@ -35,9 +35,9 @@ export class UserBuildingEntity {
   positionY!: number
 
   /**
-   * 建設番号
+   * 建物番号
    */
-  @Column({ name: 'index', type: 'tinyint', unsigned: true, comment: '建設番号' })
+  @Column({ name: 'index', type: 'tinyint', unsigned: true, comment: '建物番号' })
   index!: number
 
   /**
