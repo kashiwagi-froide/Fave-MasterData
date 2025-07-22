@@ -35,6 +35,12 @@ export class UserBuildingEntity {
   positionY!: number
 
   /**
+   * 建設番号
+   */
+  @Column({ name: 'index', type: 'tinyint', unsigned: true, comment: '建設番号' })
+  index!: number
+
+  /**
    * 建物Lv(0=建設中)
    */
   @Column({ name: 'level', type: 'tinyint', unsigned: true, comment: '建物Lv(0=建設中)' })
