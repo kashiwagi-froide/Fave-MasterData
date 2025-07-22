@@ -114,7 +114,7 @@ export interface PopupTimeSale {
  */
 export interface DeliveryItem {
   /** 街のお店の製品MID */
-  townShopProductId: string
+  townShopProductMid: string
   /** 納品数 */
   value: number
 }
@@ -125,7 +125,7 @@ export interface DeliveryItem {
 export interface Order {
   /** 顧客MID */
   customerMid: string
-  /** アイテム情報 */
+  /** 納品アイテム情報 */
   deliveries: DeliveryItem[]
   /** レア顧客 */
   rare: boolean
