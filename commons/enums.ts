@@ -9,6 +9,17 @@ export const NoticeKind = {
 export type NoticeKindType = (typeof NoticeKind)[keyof typeof NoticeKind]
 
 /**
+ * お知らせタグ
+ */
+export const NoticeTag = {
+  Release: 'release',
+  Update: 'update',
+  Event: 'event',
+  Campaign: 'campaign',
+} as const
+export type NoticeTagType = (typeof NoticeTag)[keyof typeof NoticeTag]
+
+/**
  * ユーザー状態
  */
 export const UserStatus = {

@@ -1,4 +1,4 @@
-import { NoticeKind, NoticeKindType } from '@/database/commons/enums'
+import { NoticeKind, NoticeKindType, NoticeTag, NoticeTagType } from '@/database/commons/enums'
 import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm'
 
 /**
@@ -29,6 +29,12 @@ export class NoticeEntity {
    */
   @Column({ name: 'type', type: 'enum', enum: Object.values(NoticeKind), comment: '種別' })
   type!: NoticeKindType
+
+  /**
+   * タグ
+   */
+  @Column({ name: 'tag', type: 'enum', enum: Object.values(NoticeTag), nullable: true, default: null, comment: 'タグ' })
+  tag!: NoticeTagType | null
 
   /**
    * バナーMID
