@@ -35,6 +35,12 @@ export class UserBuildingEntity {
   positionY!: number
 
   /**
+   * 反転フラグ
+   */
+  @Column({ name: 'reversed', type: 'tinyint', unsigned: true, comment: '反転フラグ' })
+  reversed!: boolean
+
+  /**
    * 建物番号
    */
   @Column({ name: 'index', type: 'tinyint', unsigned: true, comment: '建物番号' })
