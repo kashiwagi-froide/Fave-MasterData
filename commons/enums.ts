@@ -11,13 +11,13 @@ export type NoticeKindType = (typeof NoticeKind)[keyof typeof NoticeKind]
 /**
  * お知らせタグ
  */
-export const NoticeTag = {
+export const NoticeTagKind = {
   Release: 'release',
   Update: 'update',
   Event: 'event',
   Campaign: 'campaign',
 } as const
-export type NoticeTagType = (typeof NoticeTag)[keyof typeof NoticeTag]
+export type NoticeTagKindType = (typeof NoticeTagKind)[keyof typeof NoticeTagKind]
 
 /**
  * ユーザー状態
