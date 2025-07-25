@@ -15,7 +15,7 @@ export class UserLoginBonusEntity {
    * ログイン日
    */
   @PrimaryColumn({ name: 'target_date', type: 'date', comment: 'ログイン日' })
-  targetDate!: Date
+  targetDate!: string
 
   /**
    * ログインボーナスMID

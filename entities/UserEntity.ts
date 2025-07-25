@@ -152,7 +152,7 @@ export class UserEntity {
    * 生年月日
    */
   @Column({ name: 'birthday', type: 'date', nullable: true, default: null, comment: '生年月日' })
-  birthday!: Date
+  birthday!: string
 
   /**
    * 状態
