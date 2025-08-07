@@ -116,7 +116,7 @@ export class UserEntity {
    * 突発タイムセール
    */
   @Column({ name: 'popup_time_sale', type: 'json', nullable: true, default: null, comment: '突発タイムセール' })
-  popupTimeSale!: PopupTimeSale
+  popupTimeSale!: PopupTimeSale | null
 
   /**
    * チュートリアル状況
