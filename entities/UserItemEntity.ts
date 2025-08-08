@@ -1,3 +1,4 @@
+import { ItemGroup, ItemGroupType } from '@/database/commons/enums'
 import { Column, CreateDateColumn, Entity, PrimaryColumn, UpdateDateColumn } from 'typeorm'
 
 /**
@@ -16,6 +17,12 @@ export class UserItemEntity {
    */
   @PrimaryColumn({ name: 'item_mid', type: 'char', length: 64, comment: 'アイテムMID' })
   itemMid!: string
+
+  /**
+   * アイテム種別
+   */
+  @Column({ name: 'group', type: 'enum', enum: Object.values(ItemGroup), comment: 'グループ種別' })
+  group!: ItemGroupType
 
   /**
    * 数量

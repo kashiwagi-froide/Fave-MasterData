@@ -30,10 +30,16 @@ export class UserQuestRewardEntity {
   receivedFree!: boolean
 
   /**
-   * 有料枠獲得済フラグ
+   * 有料枠(シルバー)獲得済フラグ
    */
-  @Column({ name: 'received_paid', type: 'tinyint', unsigned: true, default: 0, comment: '有料枠獲得済フラグ' })
-  receivedPaid!: boolean
+  @Column({ name: 'received_paid_silver', type: 'tinyint', unsigned: true, default: 0, comment: '有料枠(シルバー)獲得済フラグ' })
+  receivedPaidSilver!: boolean
+
+  /**
+   * 有料枠(ゴールド)獲得済フラグ
+   */
+  @Column({ name: 'received_paid_gold', type: 'tinyint', unsigned: true, default: 0, comment: '有料枠(ゴールド)獲得済フラグ' })
+  receivedPaidGold!: boolean
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date

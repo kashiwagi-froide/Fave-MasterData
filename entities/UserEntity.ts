@@ -167,6 +167,18 @@ export class UserEntity {
   memo!: string | null
 
   /**
+   * 抽選されたタウンのマスコット
+   */
+  @Column({ name: 'visiting_mascots', type: 'json', comment: '抽選されたタウンのマスコット' })
+  visitingMascots!: number[]
+
+  /**
+   * マスコット最終訪問日時
+   */
+  @Column({ name: 'last_visited_mascot_at', type: 'datetime', nullable: true, default: null, comment: 'マスコット最終訪問日時' })
+  lastVisitedMascotAt!: Date
+
+  /**
    * オプション
    */
   @Column({ name: 'options', type: 'json', comment: 'オプション' })

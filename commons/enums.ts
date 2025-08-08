@@ -58,6 +58,18 @@ export const Task = {
 export type TaskType = (typeof Task)[keyof typeof Task]
 
 /**
+ * アイテムグループ
+ */
+export const ItemGroup = {
+  Material: 'material',
+  Product: 'product',
+  Rare: 'rare',
+  QuestPoint: 'questPoint',
+  Exists: 'exists',
+}
+export type ItemGroupType = (typeof ItemGroup)[keyof typeof ItemGroup]
+
+/**
  * 管理ツール権限
  */
 export const AdminPermission = {
