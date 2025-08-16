@@ -93,7 +93,7 @@ export interface CurrentLive {
  */
 export interface ProductionLine {
   slotNumber: number
-  productIndex: number
+  productIndex?: number
   finishAt: string
 }
 
