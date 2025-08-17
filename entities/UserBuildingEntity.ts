@@ -61,8 +61,8 @@ export class UserBuildingEntity {
   /**
    * 建設完了日時
    */
-  @Column({ name: 'finish_at', type: 'datetime', comment: '建設完了日時' })
-  finishAt!: Date
+  @Column({ name: 'finish_at', type: 'datetime', nullable: true, default: null, comment: '建設完了日時' })
+  finishAt!: Date | null
 
   /**
    * 完成フラグ
