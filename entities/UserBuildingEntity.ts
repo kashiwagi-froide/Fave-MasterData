@@ -1,3 +1,4 @@
+import { BuildingKind, BuildingKindType } from '@/database/commons/enums'
 import { Order, ProductionLine } from '@/database/commons/schemas'
 import { Column, CreateDateColumn, DeleteDateColumn, Entity, Index, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm'
 
@@ -21,6 +22,12 @@ export class UserBuildingEntity {
    */
   @Column({ name: 'building_mid', type: 'varchar', length: 64, comment: '建物MID' })
   buildingMid!: string
+
+  /**
+   * 種別
+   */
+  @Column({ name: 'type', type: 'enum', enum: Object.values(BuildingKind), comment: '種別' })
+  type!: BuildingKindType
 
   /**
    * 配置X座標

@@ -54,7 +54,7 @@ export const Task = {
   TownRequest: 'townRequest',
   IdolRequest: 'idolRequest',
   DailyQuest: 'dailyQuest',
-}
+} as const
 export type TaskType = (typeof Task)[keyof typeof Task]
 
 /**
@@ -66,8 +66,21 @@ export const ItemGroup = {
   Rare: 'rare',
   QuestPoint: 'questPoint',
   Exists: 'exists',
-}
+} as const
 export type ItemGroupType = (typeof ItemGroup)[keyof typeof ItemGroup]
+
+/**
+ * 建物の種別
+ */
+export const BuildingKind = {
+  LiveHouse: 'liveHouse',
+  House: 'house',
+  Market: 'market',
+  Shop: 'shop',
+  Decoration: 'decoration',
+  UndevelopedLand: 'undevelopedLand',
+} as const
+export type BuildingKindType = (typeof BuildingKind)[keyof typeof BuildingKind]
 
 /**
  * 管理ツール権限
