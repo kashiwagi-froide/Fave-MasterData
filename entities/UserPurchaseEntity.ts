@@ -1,10 +1,11 @@
 import { Platform, PlatformType } from '@/database/commons/enums'
-import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm'
+import { Column, CreateDateColumn, DeleteDateColumn, Entity, Index, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm'
 
 /**
  * ユーザー:課金履歴
  */
 @Entity({ name: 'user_purchases', comment: 'ユーザー:課金履歴' })
+@Index(['userId', 'purchasedAt'])
 export class UserPurchaseEntity {
   /**
    * ID
@@ -35,6 +36,18 @@ export class UserPurchaseEntity {
    */
   @Column({ name: 'shop_assortment_mid', type: 'varchar', length: 64, comment: 'ショップ商品MID' })
   shopAssortmentMid!: string
+
+  /**
+   * 金額
+   */
+  @Column({ name: 'amount', type: 'int', unsigned: true, comment: '金額' })
+  amount!: number
+
+  /**
+   * 購入日時
+   */
+  @Column({ name: 'purchased_at', type: 'datetime', comment: '購入日時' })
+  purchasedAt!: Date
 
   /**
    * レシート情報
