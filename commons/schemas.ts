@@ -123,14 +123,18 @@ export interface DeliveryItem {
  * オーダー販売情報
  */
 export interface Order {
-  /** 顧客MID */
-  customerMid: string
+  /** 顧客種別 */
+  customerType: number
+  /** 顧客のソースMID */
+  customerSourceMid: string
   /** 納品アイテム情報 */
   deliveries: DeliveryItem[]
   /** レア顧客 */
   rare: boolean
   /** 納品日時 */
   finishAt: string | null
+  /** キャンセル数 */
+  cancelCount: number
   /** リロード日時 */
   reloadAt: string | null
 }
