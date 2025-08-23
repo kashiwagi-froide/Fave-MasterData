@@ -110,7 +110,17 @@ export interface PopupTimeSale {
 }
 
 /**
- * 納品アイテム
+ * 納品アイテム(タスク)
+ */
+export interface ItemInfo {
+  /** アイテムMID */
+  itemMid: string
+  /** 納品数 */
+  value: number
+}
+
+/**
+ * 納品アイテム(オーダー販売)
  */
 export interface DeliveryItem {
   /** 街のお店の製品MID */
