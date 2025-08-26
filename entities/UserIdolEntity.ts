@@ -1,3 +1,4 @@
+import { tsBool } from '@/database/commons/transformer'
 import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryColumn, UpdateDateColumn } from 'typeorm'
 
 /**
@@ -80,7 +81,7 @@ export class UserIdolEntity {
   /**
    * 実写化フラグ
    */
-  @Column({ name: 'real_image', type: 'tinyint', unsigned: true, default: 0, comment: '実写化フラグ' })
+  @Column({ name: 'real_image', type: 'tinyint', unsigned: true, default: 0, comment: '実写化フラグ', transformer: tsBool })
   realImage!: boolean
 
   @CreateDateColumn({ name: 'created_at' })

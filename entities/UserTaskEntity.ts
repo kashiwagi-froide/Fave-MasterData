@@ -1,5 +1,6 @@
 import { Task, TaskType } from '@/database/commons/enums'
 import { ItemInfo } from '@/database/commons/schemas'
+import { tsBool } from '@/database/commons/transformer'
 import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryColumn, UpdateDateColumn } from 'typeorm'
 
 /**
@@ -40,7 +41,7 @@ export class UserTaskEntity {
   /**
    * 獲得済フラグ
    */
-  @Column({ name: 'received', type: 'tinyint', unsigned: true, default: 0, comment: '獲得済フラグ' })
+  @Column({ name: 'received', type: 'tinyint', unsigned: true, default: 0, comment: '獲得済フラグ', transformer: tsBool })
   received!: boolean
 
   @CreateDateColumn({ name: 'created_at' })

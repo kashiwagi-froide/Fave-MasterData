@@ -1,4 +1,5 @@
 import { OS, OSType } from '@/database/commons/enums'
+import { tsBool } from '@/database/commons/transformer'
 import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm'
 
 /**
@@ -45,7 +46,7 @@ export class VersionEntity {
   /**
    * 有効フラグ
    */
-  @Column({ name: 'enabled', type: 'tinyint', unsigned: true, comment: '有効フラグ' })
+  @Column({ name: 'enabled', type: 'tinyint', unsigned: true, comment: '有効フラグ', transformer: tsBool })
   enabled!: boolean
 
   @CreateDateColumn({ name: 'created_at' })

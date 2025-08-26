@@ -1,3 +1,4 @@
+import { tsBool } from '@/database/commons/transformer'
 import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryColumn, UpdateDateColumn } from 'typeorm'
 
 /**
@@ -26,19 +27,19 @@ export class UserQuestRewardEntity {
   /**
    * 無料枠獲得済フラグ
    */
-  @Column({ name: 'received_free', type: 'tinyint', unsigned: true, default: 0, comment: '無料枠獲得済フラグ' })
+  @Column({ name: 'received_free', type: 'tinyint', unsigned: true, default: 0, comment: '無料枠獲得済フラグ', transformer: tsBool })
   receivedFree!: boolean
 
   /**
    * 有料枠(シルバー)獲得済フラグ
    */
-  @Column({ name: 'received_paid_silver', type: 'tinyint', unsigned: true, default: 0, comment: '有料枠(シルバー)獲得済フラグ' })
+  @Column({ name: 'received_paid_silver', type: 'tinyint', unsigned: true, default: 0, comment: '有料枠(シルバー)獲得済フラグ', transformer: tsBool })
   receivedPaidSilver!: boolean
 
   /**
    * 有料枠(ゴールド)獲得済フラグ
    */
-  @Column({ name: 'received_paid_gold', type: 'tinyint', unsigned: true, default: 0, comment: '有料枠(ゴールド)獲得済フラグ' })
+  @Column({ name: 'received_paid_gold', type: 'tinyint', unsigned: true, default: 0, comment: '有料枠(ゴールド)獲得済フラグ', transformer: tsBool })
   receivedPaidGold!: boolean
 
   @CreateDateColumn({ name: 'created_at' })

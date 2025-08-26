@@ -1,5 +1,6 @@
 import { UserStatus, UserStatusType } from '@/database/commons/enums'
 import { CurrentLive, GameOption, Idol, LiveOption, PopupTimeSale } from '@/database/commons/schemas'
+import { tsBool } from '@/database/commons/transformer'
 import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm'
 
 /**
@@ -55,7 +56,7 @@ export class UserEntity {
   /**
    * ホームアバター表示
    */
-  @Column({ name: 'avatar_visible', type: 'tinyint', unsigned: true, default: 1, comment: 'ホームアバター表示' })
+  @Column({ name: 'avatar_visible', type: 'tinyint', unsigned: true, default: 1, comment: 'ホームアバター表示', transformer: tsBool })
   homeAvatarDisplay!: boolean
 
   /**
