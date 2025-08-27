@@ -1,5 +1,5 @@
 import { BuildingKind, BuildingKindType } from '@/database/commons/enums'
-import { Order, ProductionLine } from '@/database/commons/schemas'
+import { MarketProductionLine, Order, ShopProductionLine } from '@/database/commons/schemas'
 import { tsBool } from '@/database/commons/transformer'
 import { Column, CreateDateColumn, DeleteDateColumn, Entity, Index, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm'
 
@@ -100,7 +100,7 @@ export class UserBuildingEntity {
    * 生産ラインの配列
    */
   @Column({ name: 'production_lines', type: 'json', nullable: true, comment: '生産ラインの配列' })
-  productionLines!: ProductionLine[] | null
+  productionLines!: MarketProductionLine[] | ShopProductionLine[] | null
 
   /**
    * オーダー販売

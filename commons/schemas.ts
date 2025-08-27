@@ -101,11 +101,18 @@ export interface CurrentLive {
 }
 
 /**
- * 生産ライン情報
+ * 素材施設の生産ライン情報
  */
-export interface ProductionLine {
+export interface MarketProductionLine {
+  productIndex: number
+  finishAt: string
+}
+
+/**
+ * お店施設の生産ライン情報
+ */
+export interface ShopProductionLine {
   slotNumber: number
-  productIndex?: number
   finishAt: string
 }
 
