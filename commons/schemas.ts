@@ -31,6 +31,18 @@ export interface Idol {
 }
 
 /**
+ * プレイヤーアイコン情報
+ */
+export interface PlayerIcon {
+  /** アイコンフェイスMID */
+  faceMid: string
+  /** アイコンフレームMID */
+  frameMid: string
+  /** アイコンセットMID */
+  setMid: string
+}
+
+/**
  * ゲームオプション
  */
 export interface GameOption {

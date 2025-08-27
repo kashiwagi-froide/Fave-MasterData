@@ -1,6 +1,5 @@
 import { UserStatus, UserStatusType } from '@/database/commons/enums'
-import { CurrentLive, GameOption, Idol, LiveOption, PopupTimeSale } from '@/database/commons/schemas'
-import { tsBool } from '@/database/commons/transformer'
+import { CurrentLive, GameOption, Idol, LiveOption, PlayerIcon, PopupTimeSale } from '@/database/commons/schemas'
 import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm'
 
 /**
@@ -24,40 +23,10 @@ export class UserEntity {
   name!: string
 
   /**
-   * アバター衣装MID
+   * プレイヤーアイコン
    */
-  @Column({ name: 'avatar_costume_mid', type: 'varchar', length: 64, comment: 'アバター衣装MID' })
-  avatarCostumeMid!: string
-
-  /**
-   * アバター目MID
-   */
-  @Column({ name: 'avatar_eye_mid', type: 'varchar', length: 64, comment: 'アバター目MID' })
-  avatarEyeMid!: string
-
-  /**
-   * アバター髪MID
-   */
-  @Column({ name: 'avatar_hair_mid', type: 'varchar', length: 64, comment: 'アバター髪MID' })
-  avatarHairMid!: string
-
-  /**
-   * アバター装飾品MID
-   */
-  @Column({ name: 'avatar_accessory_mid', type: 'varchar', length: 64, comment: 'アバター装飾品MID' })
-  avatarAccessoryMid!: string
-
-  /**
-   * アバターエモートMID
-   */
-  @Column({ name: 'avatar_emote_mid', type: 'varchar', length: 64, comment: 'アバターエモートMID' })
-  avatarEmoteMid!: string
-
-  /**
-   * ホームアバター表示
-   */
-  @Column({ name: 'avatar_visible', type: 'tinyint', unsigned: true, default: 1, comment: 'ホームアバター表示', transformer: tsBool })
-  homeAvatarDisplay!: boolean
+  @Column({ name: 'icon', type: 'json', comment: 'プレイヤーアイコン' })
+  icon!: PlayerIcon
 
   /**
    * 背景MID
@@ -190,6 +159,12 @@ export class UserEntity {
    */
   @Column({ name: 'live_options', type: 'json', comment: 'ライブオプション' })
   liveOptions!: LiveOption
+
+  /**
+   * 残りライブ回数
+   */
+  @Column({ name: 'live_count_remain', type: 'tinyint', default: 0, comment: '残りライブ回数' })
+  liveCountRemain!: number
 
   /**
    * 現在挑戦中のライブ情報
