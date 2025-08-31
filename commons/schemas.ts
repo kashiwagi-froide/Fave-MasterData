@@ -105,6 +105,7 @@ export interface CurrentLive {
  */
 export interface MarketProductionLine {
   productIndex: number
+  startAt: string
   finishAt: string
 }
 
@@ -160,6 +161,8 @@ export interface Order {
   deliveries: DeliveryItem[]
   /** レア顧客 */
   rare: boolean
+  /** 所要時間(秒) */
+  costTime: number
   /** 納品日時 */
   finishAt: string | null
   /** キャンセル数 */
