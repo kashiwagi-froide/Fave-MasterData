@@ -19,10 +19,10 @@ export class UserQuestRewardEntity {
   questMid!: string
 
   /**
-   * クエストタスクMID
+   * クエスト報酬MID
    */
-  @PrimaryColumn({ name: 'quest_task_mid', type: 'char', length: 64, comment: 'クエストタスクMID' })
-  questTaskMid!: string
+  @PrimaryColumn({ name: 'quest_reward_mid', type: 'char', length: 64, comment: 'クエスト報酬MID' })
+  questRewardMid!: string
 
   /**
    * 無料枠獲得済フラグ
