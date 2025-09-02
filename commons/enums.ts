@@ -83,6 +83,15 @@ export const BuildingKind = {
 export type BuildingKindType = (typeof BuildingKind)[keyof typeof BuildingKind]
 
 /**
+ * シリアルコード種別
+ */
+export const SerialCodeKind = {
+  General: 'general',
+  Individual: 'individual',
+} as const
+export type SerialCodeKindType = (typeof SerialCodeKind)[keyof typeof SerialCodeKind]
+
+/**
  * 管理ツール権限
  */
 export const AdminPermission = {
