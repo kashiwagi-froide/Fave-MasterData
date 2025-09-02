@@ -167,6 +167,11 @@ export interface Order {
   finishAt: string | null
   /** キャンセル数 */
   cancelCount: number
-  /** リロード日時 */
-  reloadAt: string | null
+  /** リロード情報 */
+  reload: {
+    /** リロード開始日時 */
+    startAt: string
+    /** リロード完了日時 */
+    finishAt: string
+  } | null
 }
