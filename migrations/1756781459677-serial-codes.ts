@@ -1,10 +1,10 @@
-import { MigrationInterface, QueryRunner } from "typeorm";
+import { MigrationInterface, QueryRunner } from 'typeorm'
 
 export class SerialCodes1756781459677 implements MigrationInterface {
-    name = 'SerialCodes1756781459677'
+  name = 'SerialCodes1756781459677'
 
-    public async up(queryRunner: QueryRunner): Promise<void> {
-        await queryRunner.query(`
+  public async up(queryRunner: QueryRunner): Promise<void> {
+    await queryRunner.query(`
             CREATE TABLE \`user_serial_codes\` (
                 \`user_id\` int UNSIGNED NOT NULL COMMENT 'ユーザーID',
                 \`serial_code_id\` int UNSIGNED NOT NULL COMMENT 'シリアルコード：コードID',
@@ -14,8 +14,8 @@ export class SerialCodes1756781459677 implements MigrationInterface {
                 \`deleted_at\` datetime(6) NULL,
                 PRIMARY KEY (\`user_id\`, \`serial_code_id\`)
             ) ENGINE = InnoDB COMMENT = "ユーザー：使用シリアルコード"
-        `);
-        await queryRunner.query(`
+        `)
+    await queryRunner.query(`
             CREATE TABLE \`serial_code_contents\` (
                 \`id\` int UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'ID',
                 \`serial_code_id\` int UNSIGNED NOT NULL COMMENT 'シリアルコードID',
@@ -26,8 +26,8 @@ export class SerialCodes1756781459677 implements MigrationInterface {
                 UNIQUE INDEX \`IDX_60fccbc4bdfb8817e0de157e76\` (\`code\`),
                 PRIMARY KEY (\`id\`)
             ) ENGINE = InnoDB COMMENT = "シリアルコード：コード"
-        `);
-        await queryRunner.query(`
+        `)
+    await queryRunner.query(`
             CREATE TABLE \`serial_codes\` (
                 \`id\` int UNSIGNED NOT NULL AUTO_INCREMENT COMMENT 'ID',
                 \`type\` enum ('general', 'individual') NOT NULL COMMENT '種別',
@@ -42,29 +42,28 @@ export class SerialCodes1756781459677 implements MigrationInterface {
                 \`deleted_at\` datetime(6) NULL,
                 PRIMARY KEY (\`id\`)
             ) ENGINE = InnoDB COMMENT = "シリアルコード"
-        `);
-        await queryRunner.query(`
+        `)
+    await queryRunner.query(`
             ALTER TABLE \`present_boxes\`
-            ADD \`user_id\` int UNSIGNED NOT NULL COMMENT 'ユーザーID'
-        `);
-    }
+            ADD \`user_id\` int UNSIGNED NOT NULL COMMENT 'ユーザーID' AFTER \`title\`
+        `)
+  }
 
-    public async down(queryRunner: QueryRunner): Promise<void> {
-        await queryRunner.query(`
+  public async down(queryRunner: QueryRunner): Promise<void> {
+    await queryRunner.query(`
             ALTER TABLE \`present_boxes\` DROP COLUMN \`user_id\`
-        `);
-        await queryRunner.query(`
+        `)
+    await queryRunner.query(`
             DROP TABLE \`serial_codes\`
-        `);
-        await queryRunner.query(`
+        `)
+    await queryRunner.query(`
             DROP INDEX \`IDX_60fccbc4bdfb8817e0de157e76\` ON \`serial_code_contents\`
-        `);
-        await queryRunner.query(`
+        `)
+    await queryRunner.query(`
             DROP TABLE \`serial_code_contents\`
-        `);
-        await queryRunner.query(`
+        `)
+    await queryRunner.query(`
             DROP TABLE \`user_serial_codes\`
-        `);
-    }
-
+        `)
+  }
 }

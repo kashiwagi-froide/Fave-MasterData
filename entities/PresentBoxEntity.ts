@@ -21,8 +21,8 @@ export class PresentBoxEntity {
   /**
    * ユーザーID
    */
-  @Column({ name: 'user_id', type: 'int', unsigned: true, comment: 'ユーザーID' })
-  userId!: number
+  @Column({ name: 'user_id', type: 'int', unsigned: true, nullable: true, comment: 'ユーザーID' })
+  userId!: number | null
 
   /**
    * 受取開始日時
