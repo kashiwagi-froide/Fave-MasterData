@@ -45,10 +45,10 @@ export class UserTaskEntity {
   received!: boolean
 
   /**
-   * 発生日時
+   * 並び順
    */
-  @Column({ name: 'generated_at', type: 'datetime', comment: '発生日時' })
-  generatedAt!: Date
+  @Column({ name: 'index', type: 'tinyint', unsigned: true, nullable: true, comment: '並び順' })
+  index!: number | null
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date
