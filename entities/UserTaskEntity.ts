@@ -1,5 +1,5 @@
 import { Task, TaskType } from '@/database/commons/enums'
-import { ItemInfo } from '@/database/commons/schemas'
+import { TaskDeliveryItem } from '@/database/commons/schemas'
 import { tsBool } from '@/database/commons/transformer'
 import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryColumn, UpdateDateColumn } from 'typeorm'
 
@@ -36,13 +36,19 @@ export class UserTaskEntity {
    * 納品タスクのアイテム情報
    */
   @Column({ name: 'deliveries', type: 'json', nullable: true, comment: '納品タスクのアイテム情報' })
-  deliveries!: ItemInfo[] | null
+  deliveries!: TaskDeliveryItem[] | null
 
   /**
    * 獲得済フラグ
    */
   @Column({ name: 'received', type: 'tinyint', unsigned: true, default: 0, comment: '獲得済フラグ', transformer: tsBool })
   received!: boolean
+
+  /**
+   * 発生日時
+   */
+  @Column({ name: 'generated_at', type: 'datetime', comment: '発生日時' })
+  generatedAt!: Date
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date

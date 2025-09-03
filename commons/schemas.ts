@@ -132,7 +132,7 @@ export interface PopupTimeSale {
 /**
  * 納品アイテム(タスク)
  */
-export interface ItemInfo {
+export interface TaskDeliveryItem {
   /** アイテムMID */
   itemMid: string
   /** 納品数 */
@@ -142,7 +142,7 @@ export interface ItemInfo {
 /**
  * 納品アイテム(オーダー販売)
  */
-export interface DeliveryItem {
+export interface OrderDeliveryItem {
   /** 街のお店の製品MID */
   townShopProductMid: string
   /** 納品数 */
@@ -158,7 +158,7 @@ export interface Order {
   /** 顧客のソースMID */
   customerSourceMid: string
   /** 納品アイテム情報 */
-  deliveries: DeliveryItem[]
+  deliveries: OrderDeliveryItem[]
   /** レア顧客 */
   rare: boolean
   /** 所要時間(秒) */
