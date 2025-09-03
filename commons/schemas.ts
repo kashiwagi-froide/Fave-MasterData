@@ -143,8 +143,8 @@ export interface TaskDeliveryItem {
  * 納品アイテム(オーダー販売)
  */
 export interface OrderDeliveryItem {
-  /** 街のお店の製品MID */
-  townShopProductMid: string
+  /** 街のお店のオーダー販売MID */
+  townShopOrderMid: string
   /** 納品数 */
   value: number
 }
