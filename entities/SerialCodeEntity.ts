@@ -33,12 +33,6 @@ export class SerialCodeEntity {
   contents!: Content[]
 
   /**
-   * ユーザーID
-   */
-  @Column({ name: 'user_id', type: 'int', unsigned: true, comment: 'ユーザーID' })
-  userId!: number
-
-  /**
    * 受取開始日時
    */
   @Column({ name: 'receivable_begin_at', type: 'datetime', comment: '受取開始日時' })
