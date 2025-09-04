@@ -1,4 +1,4 @@
-import { SerialCodeKind } from '@/database/commons/enums'
+import { SerialCodeKind, SerialCodeKindType } from '@/database/commons/enums'
 import { Content } from '@/database/commons/schemas'
 import { tsBool } from '@/database/commons/transformer'
 import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm'
@@ -18,7 +18,7 @@ export class SerialCodeEntity {
    * 種別
    */
   @Column({ name: 'type', type: 'enum', enum: Object.values(SerialCodeKind), comment: '種別' })
-  type!: string
+  type!: SerialCodeKindType
 
   /**
    * シリアルコード名
