@@ -105,6 +105,8 @@ export const AdminPermission = {
   NoticeWrite: 'noticeWrite',
   PresentBoxRead: 'presentBoxRead',
   PresentBoxWrite: 'presentBoxWrite',
+  SerialCodeRead: 'serialCodeRead',
+  SerialCodeWrite: 'serialCodeWrite',
   ShopRead: 'shopRead',
   ShopWrite: 'shopWrite',
   UserRead: 'userRead',

@@ -5,7 +5,7 @@ export interface Content {
   /** 種別 */
   type: number
   /** 対象ID */
-  sourceId: string
+  sourceId?: string
   /** 数量 */
   value: number
 }
