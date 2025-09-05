@@ -1,4 +1,4 @@
-import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryColumn, UpdateDateColumn } from 'typeorm'
+import { Column, CreateDateColumn, DeleteDateColumn, Entity, Index, PrimaryColumn, UpdateDateColumn } from 'typeorm'
 
 /**
  * ユーザー：使用シリアルコードEntity
@@ -14,8 +14,15 @@ export class UserSerialCodeEntity {
   /**
    * シリアルコード：コードID
    */
-  @PrimaryColumn({ name: 'serial_code_id', type: 'int', unsigned: true, comment: 'シリアルコード：コードID' })
+  @PrimaryColumn({ name: 'serial_code_content_id', type: 'int', unsigned: true, comment: 'シリアルコード：コードID' })
   serialCodeContentId!: number
+
+  /**
+   * シリアルコードID
+   */
+  @Index()
+  @Column({ name: 'serial_code_id', type: 'int', unsigned: true, comment: 'シリアルコードID' })
+  serialCodeId!: number
 
   /**
    * 受取日時
