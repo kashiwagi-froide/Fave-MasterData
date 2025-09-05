@@ -20,7 +20,7 @@ export class SerialCodeContentEntity {
   /**
    * コード
    */
-  @Column({ name: 'code', type: 'varchar', length: 16, unique: true, comment: 'コード' })
+  @Column({ name: 'code', type: 'varchar', length: 11, unique: true, comment: 'コード' })
   code!: string
 
   @CreateDateColumn({ name: 'created_at' })
