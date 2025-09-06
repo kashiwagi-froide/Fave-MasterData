@@ -1,11 +1,12 @@
 import { Platform, PlatformType } from '@/database/commons/enums'
-import { Column, CreateDateColumn, DeleteDateColumn, Entity, Index, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm'
+import { Column, CreateDateColumn, DeleteDateColumn, Entity, Index, PrimaryGeneratedColumn, Unique, UpdateDateColumn } from 'typeorm'
 
 /**
  * ユーザー:課金履歴
  */
 @Entity({ name: 'user_purchases', comment: 'ユーザー:課金履歴' })
 @Index(['userId', 'purchasedAt'])
+@Unique(['platform', 'transactionId'])
 export class UserPurchaseEntity {
   /**
    * ID
@@ -56,10 +57,16 @@ export class UserPurchaseEntity {
   receipt!: string
 
   /**
-   * レシートハッシュ値(重複チェック用)
+   * Transaction ID
    */
-  @Column({ name: 'receipt_hash', type: 'char', length: 64, unique: true, comment: 'レシートハッシュ値(重複チェック用)' })
-  receiptHash!: string
+  @Column({ name: 'transaction_id', type: 'varchar', length: 255, comment: 'Transaction ID' })
+  transactionId!: string
+
+  /**
+   * Googleのorder id
+   */
+  @Column({ name: 'google_order_id', type: 'varchar', length: 255, nullable: true, default: null, comment: 'Googleのorder id' })
+  googleOrderId!: string | null
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date
