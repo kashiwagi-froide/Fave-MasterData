@@ -1,4 +1,4 @@
-import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm'
+import { Column, DeleteDateColumn, Entity, PrimaryGeneratedColumn } from 'typeorm'
 
 /**
  * シリアルコード：コードEntity
@@ -22,12 +22,6 @@ export class SerialCodeContentEntity {
    */
   @Column({ name: 'code', type: 'varchar', length: 11, unique: true, comment: 'コード' })
   code!: string
-
-  @CreateDateColumn({ name: 'created_at' })
-  createdAt!: Date
-
-  @UpdateDateColumn({ name: 'updated_at' })
-  updatedAt!: Date
 
   @DeleteDateColumn({ name: 'deleted_at' })
   deletedAt!: Date | null
