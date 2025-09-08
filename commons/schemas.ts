@@ -35,11 +35,11 @@ export interface Idol {
  */
 export interface PlayerIcon {
   /** アイコンフェイスMID */
-  faceMid: string
+  faceMid?: string
   /** アイコンフレームMID */
-  frameMid: string
+  frameMid?: string
   /** アイコンセットMID */
-  setMid: string
+  setMid?: string
 }
 
 /**
