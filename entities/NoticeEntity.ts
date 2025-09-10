@@ -1,4 +1,5 @@
 import { NoticeKind, NoticeKindType, NoticeTagKind, NoticeTagKindType } from '@/database/commons/enums'
+import { tsBool } from '@/database/commons/transformer'
 import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm'
 
 /**
@@ -63,14 +64,14 @@ export class NoticeEntity {
   /**
    * 有効フラグ
    */
-  @Column({ name: 'enabled', type: 'tinyint', unsigned: true, comment: '有効フラグ' })
-  enabled!: number
+  @Column({ name: 'enabled', type: 'tinyint', unsigned: true, comment: '有効フラグ', transformer: tsBool })
+  enabled!: boolean
 
   /**
    * ホームバナーに表示するか
    */
-  @Column({ name: 'home_display', type: 'tinyint', unsigned: true, default: 0, comment: 'ホームバナーに表示するか' })
-  homeDisplay!: number
+  @Column({ name: 'home_display', type: 'tinyint', unsigned: true, default: 0, comment: 'ホームバナーに表示するか', transformer: tsBool })
+  homeDisplay!: boolean
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date

@@ -12,7 +12,7 @@ export const dbDataSource = new DataSource({
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
   synchronize: false,
-  logging: true,
+  logging: process.env.ALL_LOGS === '1' ? true : ['schema', 'error', 'warn', 'log', 'migration'],
   entities: [__dirname + '/entities/*.{ts,js}'],
   migrations: [__dirname + '/migrations/*.ts'],
   migrationsTableName: '__migrations',
