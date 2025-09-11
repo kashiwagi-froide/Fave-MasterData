@@ -2,7 +2,7 @@ import { AdminPermission } from '@/database/commons/enums'
 import { hash } from '@node-rs/argon2'
 import { MigrationInterface, QueryRunner } from 'typeorm'
 
-export class Seed1749288568802 implements MigrationInterface {
+export class Seed1757580827476 implements MigrationInterface {
   public async up(queryRunner: QueryRunner): Promise<void> {
     const hashed = await hash(`${process.env.PASSWORD_PEPPER}${process.env.SUPER_ADMIN_PASSWORD}`)
     await queryRunner.query(`
