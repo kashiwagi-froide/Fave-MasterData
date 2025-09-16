@@ -79,6 +79,7 @@ export const BuildingKind = {
   Shop: 'shop',
   Decoration: 'decoration',
   UndevelopedLand: 'undevelopedLand',
+  Untouchable: 'untouchable',
 } as const
 export type BuildingKindType = (typeof BuildingKind)[keyof typeof BuildingKind]
 
