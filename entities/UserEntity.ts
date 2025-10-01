@@ -133,7 +133,7 @@ export class UserEntity {
   /**
    * ユーザー状態メモ
    */
-  @Column({ name: 'memo', type: 'varchar', length: 255, nullable: true, default: null, comment: 'ユーザー状態メモ' })
+  @Column({ name: 'memo', type: 'varchar', length: 1024, nullable: true, default: null, comment: 'ユーザー状態メモ' })
   memo!: string | null
 
   /**

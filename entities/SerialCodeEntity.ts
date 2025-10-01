@@ -50,6 +50,12 @@ export class SerialCodeEntity {
   @Column({ name: 'enabled', type: 'tinyint', unsigned: true, comment: '有効フラグ', transformer: tsBool })
   enabled!: boolean
 
+  /**
+   * メモ
+   */
+  @Column({ name: 'memo', type: 'varchar', length: 1024, nullable: true, default: null, comment: 'メモ' })
+  memo!: string
+
   @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date
 
