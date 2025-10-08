@@ -25,6 +25,7 @@ export type NoticeTagKindType = (typeof NoticeTagKind)[keyof typeof NoticeTagKin
 export const UserStatus = {
   Active: 'active',
   Ban: 'ban',
+  Maintainer: 'maintainer',
 } as const
 export type UserStatusType = (typeof UserStatus)[keyof typeof UserStatus]
 
