@@ -106,6 +106,7 @@ export class DBLogger implements Logger {
         if (fs.existsSync(oldFile)) {
           fs.unlinkSync(oldFile)
         }
+        this.stream.end()
         this.stream = fs.createWriteStream(this.logFile, { flags: 'a' })
         this.birthtime = now
       }
