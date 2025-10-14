@@ -17,4 +17,7 @@ export const dbDataSource = new DataSource({
   migrations: [__dirname + '/migrations/*.ts'],
   migrationsTableName: '__migrations',
   logger: new DBLogger(),
+  extra: {
+    connectionLimit: 100,
+  },
 })

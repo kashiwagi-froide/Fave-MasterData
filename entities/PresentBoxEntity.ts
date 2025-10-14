@@ -1,5 +1,5 @@
 import { Content } from '@/database/commons/schemas'
-import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm'
+import { Column, CreateDateColumn, DeleteDateColumn, Entity, Index, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm'
 
 /**
  * プレゼントボックスEntity
@@ -21,6 +21,7 @@ export class PresentBoxEntity {
   /**
    * ユーザーID
    */
+  @Index()
   @Column({ name: 'user_id', type: 'int', unsigned: true, nullable: true, comment: 'ユーザーID' })
   userId!: number | null
 

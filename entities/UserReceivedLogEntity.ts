@@ -1,5 +1,5 @@
 import { Content } from '@/database/commons/schemas'
-import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedColumn } from 'typeorm'
+import { Column, CreateDateColumn, DeleteDateColumn, Entity, Index, PrimaryGeneratedColumn } from 'typeorm'
 
 /**
  * ユーザー：受取ログ
@@ -15,6 +15,7 @@ export class UserReceivedLogEntity {
   /**
    * ユーザーID
    */
+  @Index()
   @Column({ name: 'user_id', type: 'int', unsigned: true, comment: 'ユーザーID' })
   userId!: number
 
