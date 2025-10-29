@@ -26,6 +26,7 @@ export const UserStatus = {
   Active: 'active',
   Ban: 'ban',
   Maintainer: 'maintainer',
+  PurchaseTester: 'purchaseTester',
 } as const
 export type UserStatusType = (typeof UserStatus)[keyof typeof UserStatus]
 
@@ -101,6 +102,7 @@ export const AdminPermission = {
   AccountWrite: 'accountWrite',
   ContactRead: 'contactRead',
   ContactReply: 'contactReply',
+  DebugTool: 'debugTool',
   MaintenanceRead: 'maintenanceRead',
   MaintenanceWrite: 'maintenanceWrite',
   NoticeRead: 'noticeRead',
