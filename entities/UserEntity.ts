@@ -95,6 +95,12 @@ export class UserEntity {
   tutorial!: number
 
   /**
+   * ログインハッシュ
+   */
+  @Column({ name: 'login_hash', type: 'varchar', length: 64, nullable: true, default: null, comment: 'ログインハッシュ' })
+  loginHash!: string
+
+  /**
    * 最終ログイン日時
    */
   @Column({ name: 'last_logged_in_at', type: 'datetime', nullable: true, default: null, comment: '最終ログイン日時' })
