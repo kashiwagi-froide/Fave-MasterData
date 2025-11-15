@@ -1,4 +1,4 @@
-import { CreateDateColumn, DeleteDateColumn, Entity, PrimaryColumn } from 'typeorm'
+import { CreateDateColumn, Entity, PrimaryColumn } from 'typeorm'
 
 /**
  * ユーザー:ログインボーナス
@@ -20,12 +20,9 @@ export class UserLoginBonusEntity {
   /**
    * ログインボーナスMID
    */
-  @PrimaryColumn({ name: 'login_bonus_mid', type: 'char', length: 64, comment: 'ログインボーナスMID' })
+  @PrimaryColumn({ name: 'login_bonus_mid', type: 'varchar', length: 64, comment: 'ログインボーナスMID' })
   loginBonusMid!: string
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date
-
-  @DeleteDateColumn({ name: 'deleted_at' })
-  deletedAt!: Date | null
 }

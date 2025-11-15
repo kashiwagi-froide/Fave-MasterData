@@ -1,7 +1,7 @@
 import { Task, TaskType } from '@/database/commons/enums'
 import { TaskDeliveryItem } from '@/database/commons/schemas'
 import { tsBool } from '@/database/commons/transformer'
-import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryColumn, UpdateDateColumn } from 'typeorm'
+import { Column, CreateDateColumn, Entity, PrimaryColumn, UpdateDateColumn } from 'typeorm'
 
 /**
  * ユーザー:タスク
@@ -23,7 +23,7 @@ export class UserTaskEntity {
   /**
    * タスクMID
    */
-  @PrimaryColumn({ name: 'task_mid', type: 'char', length: 64, comment: 'タスクMID' })
+  @PrimaryColumn({ name: 'task_mid', type: 'varchar', length: 64, comment: 'タスクMID' })
   taskMid!: string
 
   /**
@@ -55,7 +55,4 @@ export class UserTaskEntity {
 
   @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date
-
-  @DeleteDateColumn({ name: 'deleted_at' })
-  deletedAt!: Date | null
 }

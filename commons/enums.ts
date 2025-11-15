@@ -20,6 +20,16 @@ export const NoticeTagKind = {
 export type NoticeTagKindType = (typeof NoticeTagKind)[keyof typeof NoticeTagKind]
 
 /**
+ * バナー遷移先種別
+ */
+export const BannerKind = {
+  Notice: 'notice',
+  Shop: 'shop',
+  Gacha: 'gacha',
+} as const
+export type BannerKindType = (typeof BannerKind)[keyof typeof BannerKind]
+
+/**
  * ユーザー状態
  */
 export const UserStatus = {
@@ -102,6 +112,8 @@ export type SerialCodeKindType = (typeof SerialCodeKind)[keyof typeof SerialCode
 export const AdminPermission = {
   AccountRead: 'accountRead',
   AccountWrite: 'accountWrite',
+  BannerRead: 'bannerRead',
+  BannerWrite: 'bannerWrite',
   ContactRead: 'contactRead',
   ContactReply: 'contactReply',
   DebugTool: 'debugTool',

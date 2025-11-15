@@ -1,4 +1,4 @@
-import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryColumn, UpdateDateColumn } from 'typeorm'
+import { Column, CreateDateColumn, Entity, PrimaryColumn, UpdateDateColumn } from 'typeorm'
 
 /**
  * ユーザー:ショップ商品
@@ -14,7 +14,7 @@ export class UserShopEntity {
   /**
    * ショップ商品MID
    */
-  @PrimaryColumn({ name: 'shop_assortment_mid', type: 'char', length: 64, comment: 'ショップ商品MID' })
+  @PrimaryColumn({ name: 'shop_assortment_mid', type: 'varchar', length: 64, comment: 'ショップ商品MID' })
   shopAssortmentMid!: string
 
   /**
@@ -28,7 +28,4 @@ export class UserShopEntity {
 
   @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date
-
-  @DeleteDateColumn({ name: 'deleted_at' })
-  deletedAt!: Date | null
 }

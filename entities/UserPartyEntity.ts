@@ -1,5 +1,5 @@
 import { Idol } from '@/database/commons/schemas'
-import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryColumn, UpdateDateColumn } from 'typeorm'
+import { Column, CreateDateColumn, Entity, PrimaryColumn, UpdateDateColumn } from 'typeorm'
 
 /**
  * ユーザー:ライブ編成
@@ -35,7 +35,4 @@ export class UserPartyEntity {
 
   @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date
-
-  @DeleteDateColumn({ name: 'deleted_at' })
-  deletedAt!: Date | null
 }

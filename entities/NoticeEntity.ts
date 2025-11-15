@@ -38,10 +38,10 @@ export class NoticeEntity {
   tag!: NoticeTagKindType | null
 
   /**
-   * バナーMID
+   * バナーリソースID
    */
-  @Column({ name: 'banner_image_mid', type: 'varchar', length: 64, nullable: true, default: null, comment: 'バナーMID' })
-  bannerImageMid!: string | null
+  @Column({ name: 'resource_id', type: 'varchar', length: 64, nullable: true, default: null, comment: 'バナー画像リソースID' })
+  resourceId!: string | null
 
   /**
    * 開始日時
@@ -66,12 +66,6 @@ export class NoticeEntity {
    */
   @Column({ name: 'enabled', type: 'tinyint', unsigned: true, comment: '有効フラグ', transformer: tsBool })
   enabled!: boolean
-
-  /**
-   * ホームバナーに表示するか
-   */
-  @Column({ name: 'home_display', type: 'tinyint', unsigned: true, default: 0, comment: 'ホームバナーに表示するか', transformer: tsBool })
-  homeDisplay!: boolean
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date

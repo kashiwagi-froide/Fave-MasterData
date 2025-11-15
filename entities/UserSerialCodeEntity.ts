@@ -1,4 +1,4 @@
-import { Column, CreateDateColumn, DeleteDateColumn, Entity, Index, PrimaryColumn, UpdateDateColumn } from 'typeorm'
+import { Column, CreateDateColumn, Entity, Index, PrimaryColumn, UpdateDateColumn } from 'typeorm'
 
 /**
  * ユーザー：使用シリアルコードEntity
@@ -35,7 +35,4 @@ export class UserSerialCodeEntity {
 
   @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date
-
-  @DeleteDateColumn({ name: 'deleted_at' })
-  deletedAt!: Date | null
 }

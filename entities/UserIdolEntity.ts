@@ -1,5 +1,5 @@
 import { tsBool } from '@/database/commons/transformer'
-import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryColumn, UpdateDateColumn } from 'typeorm'
+import { Column, CreateDateColumn, Entity, PrimaryColumn, UpdateDateColumn } from 'typeorm'
 
 /**
  * ユーザー:アイドルEntity
@@ -15,7 +15,7 @@ export class UserIdolEntity {
   /**
    * アイドルMID
    */
-  @PrimaryColumn({ name: 'idol_mid', type: 'char', length: 64, comment: 'アイドルMID' })
+  @PrimaryColumn({ name: 'idol_mid', type: 'varchar', length: 64, comment: 'アイドルMID' })
   idolMid!: string
 
   /**
@@ -51,7 +51,7 @@ export class UserIdolEntity {
   /**
    * 要求プレゼントアイテムMID
    */
-  @Column({ name: 'request_present_item_mid', type: 'char', length: 64, nullable: true, comment: '要求プレゼントアイテムMID' })
+  @Column({ name: 'request_present_item_mid', type: 'varchar', length: 64, nullable: true, comment: '要求プレゼントアイテムMID' })
   requestPresentItemMid!: string | null
 
   /**
@@ -89,7 +89,4 @@ export class UserIdolEntity {
 
   @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date
-
-  @DeleteDateColumn({ name: 'deleted_at' })
-  deletedAt!: Date | null
 }

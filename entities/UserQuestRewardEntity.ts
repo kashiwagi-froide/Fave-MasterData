@@ -1,5 +1,5 @@
 import { tsBool } from '@/database/commons/transformer'
-import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryColumn, UpdateDateColumn } from 'typeorm'
+import { Column, CreateDateColumn, Entity, PrimaryColumn, UpdateDateColumn } from 'typeorm'
 
 /**
  * ユーザー:シーズンパス報酬
@@ -15,13 +15,13 @@ export class UserQuestRewardEntity {
   /**
    * クエストMID
    */
-  @PrimaryColumn({ name: 'quest_mid', type: 'char', length: 64, comment: 'クエストMID' })
+  @PrimaryColumn({ name: 'quest_mid', type: 'varchar', length: 64, comment: 'クエストMID' })
   questMid!: string
 
   /**
    * クエスト報酬MID
    */
-  @PrimaryColumn({ name: 'quest_reward_mid', type: 'char', length: 64, comment: 'クエスト報酬MID' })
+  @PrimaryColumn({ name: 'quest_reward_mid', type: 'varchar', length: 64, comment: 'クエスト報酬MID' })
   questRewardMid!: string
 
   /**
@@ -47,7 +47,4 @@ export class UserQuestRewardEntity {
 
   @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date
-
-  @DeleteDateColumn({ name: 'deleted_at' })
-  deletedAt!: Date | null
 }

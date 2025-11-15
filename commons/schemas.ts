@@ -175,3 +175,15 @@ export interface Order {
     finishAt: string
   } | null
 }
+
+/**
+ * ガチャ結果
+ */
+export interface GachaResult {
+  /** トレーディングカードMID */
+  tradingCardMid: string
+  /** スターランク */
+  starRank: number
+  /** 重複ポイント */
+  duplicatePoint: number | null
+}

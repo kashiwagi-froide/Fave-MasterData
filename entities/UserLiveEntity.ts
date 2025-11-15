@@ -14,7 +14,7 @@ export class UserLiveEntity {
   /**
    * 楽曲MID
    */
-  @PrimaryColumn({ name: 'song_mid', type: 'char', length: 64, comment: '楽曲MID' })
+  @PrimaryColumn({ name: 'song_mid', type: 'varchar', length: 64, comment: '楽曲MID' })
   songMid!: string
 
   /**

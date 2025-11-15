@@ -9,7 +9,7 @@ export class ShopEntity {
   /**
    * ショップMID
    */
-  @PrimaryColumn({ name: 'shop_mid', type: 'char', length: 64, comment: 'ショップMID' })
+  @PrimaryColumn({ name: 'shop_mid', type: 'varchar', length: 64, comment: 'ショップMID' })
   shopMid!: string
 
   /**

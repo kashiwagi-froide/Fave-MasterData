@@ -15,7 +15,7 @@ export class UserItemEntity {
   /**
    * アイテムMID
    */
-  @PrimaryColumn({ name: 'item_mid', type: 'char', length: 64, comment: 'アイテムMID' })
+  @PrimaryColumn({ name: 'item_mid', type: 'varchar', length: 64, comment: 'アイテムMID' })
   itemMid!: string
 
   /**

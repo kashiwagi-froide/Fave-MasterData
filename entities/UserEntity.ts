@@ -13,7 +13,7 @@ export class UserEntity {
   /**
    * ゲームユーザーID
    */
-  @Column({ name: 'uid', type: 'char', length: 64, unique: true, comment: 'ゲームユーザーID' })
+  @Column({ name: 'uid', type: 'char', length: 36, unique: true, comment: 'ゲームユーザーID' })
   uid!: string
 
   /**
