@@ -68,6 +68,8 @@ export const ItemGroup = {
   Rare: 'rare',
   QuestPoint: 'questPoint',
   Exists: 'exists',
+  GachaTicket: 'gachaTicket',
+  GachaPoint: 'gachaPoint',
 } as const
 export type ItemGroupType = (typeof ItemGroup)[keyof typeof ItemGroup]
 
