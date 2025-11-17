@@ -7,7 +7,7 @@ import { Column, CreateDateColumn, Entity, PrimaryColumn, UpdateDateColumn } fro
 @Entity({ name: 'gachas', database: process.env.DB_NAME, comment: 'ガチャ情報' })
 export class GachaEntity {
   /**
-   * ショップMID
+   * ガチャMID
    */
   @PrimaryColumn({ name: 'gacha_mid', type: 'varchar', length: 64, comment: 'ガチャMID' })
   gachaMid!: string

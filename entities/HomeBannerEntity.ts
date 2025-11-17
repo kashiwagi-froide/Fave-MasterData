@@ -13,9 +13,9 @@ export class HomeBannerEntity {
   id!: number
 
   /**
-   * バナー画像リソースMID
+   * バナー画像リソースID
    */
-  @Column({ name: 'resource_id', type: 'varchar', length: 64, comment: 'バナー画像リソースMID' })
+  @Column({ name: 'resource_id', type: 'varchar', length: 64, comment: 'バナー画像リソースID' })
   resourceId!: string
 
   /**
@@ -28,7 +28,7 @@ export class HomeBannerEntity {
    * 遷移先ID
    */
   @Column({ name: 'target_id', type: 'varchar', length: 64, comment: '遷移先ID' })
-  targetId!: number
+  targetId!: string
 
   /**
    * 掲載開始日時

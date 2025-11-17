@@ -184,6 +184,6 @@ export interface GachaResult {
   tradingCardMid: string
   /** スターランク */
   starRank: number
-  /** 重複ポイント */
+  /** 重複時のガチャポイント */
   duplicatePoint: number | null
 }

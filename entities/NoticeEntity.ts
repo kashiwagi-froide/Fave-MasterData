@@ -38,7 +38,7 @@ export class NoticeEntity {
   tag!: NoticeTagKindType | null
 
   /**
-   * バナーリソースID
+   * バナー画像リソースID
    */
   @Column({ name: 'resource_id', type: 'varchar', length: 64, nullable: true, default: null, comment: 'バナー画像リソースID' })
   resourceId!: string | null
