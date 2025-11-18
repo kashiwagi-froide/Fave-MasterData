@@ -21,7 +21,7 @@ export class UserTradingCardEntity {
    * スターランク
    */
   @Column({ name: 'star_rank', type: 'tinyint', unsigned: true, comment: 'スターランク' })
-  starRank!: string
+  starRank!: number
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date
