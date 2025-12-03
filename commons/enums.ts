@@ -116,6 +116,7 @@ export const AdminPermission = {
   BannerWrite: 'bannerWrite',
   ContactRead: 'contactRead',
   ContactReply: 'contactReply',
+  DataAnalysis: 'dataAnalysis',
   DebugTool: 'debugTool',
   GachaRead: 'gachaRead',
   GachaWrite: 'gachaWrite',
