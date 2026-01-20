@@ -80,6 +80,7 @@ export const ItemGroup = {
   Exists: 'exists',
   GachaTicket: 'gachaTicket',
   GachaPoint: 'gachaPoint',
+  Event: 'event',
 } as const
 export type ItemGroupType = (typeof ItemGroup)[keyof typeof ItemGroup]
 
