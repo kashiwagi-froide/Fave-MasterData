@@ -1,5 +1,5 @@
 import { UserStatus, UserStatusType } from '@/database/commons/enums'
-import { CurrentLive, GameOption, Idol, LiveOption, PlayerIcon, PopupTimeSale } from '@/database/commons/schemas'
+import { CurrentLive, GameOption, Idol, LiveOption, PlayerIcon, PopupTimeSale, RestoreRequest, RestoreResult } from '@/database/commons/schemas'
 import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm'
 
 /**
@@ -177,6 +177,14 @@ export class UserEntity {
    */
   @Column({ name: 'current_live', type: 'json', nullable: true, default: null, comment: '現在挑戦中のライブ情報' })
   currentLive!: CurrentLive | null
+
+  /** プレイヤー復旧の要求情報 */
+  @Column({ name: 'restore_request', type: 'json', nullable: true, default: null, comment: 'プレイヤー復旧の要求情報' })
+  restoreRequest!: RestoreRequest | null
+
+  /** プレイヤー復旧の結果情報 */
+  @Column({ name: 'restore_result', type: 'json', nullable: true, default: null, comment: 'プレイヤー復旧の結果情報' })
+  restoreResult!: RestoreResult | null
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date

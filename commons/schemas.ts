@@ -101,6 +101,24 @@ export interface CurrentLive {
 }
 
 /**
+ * プレイヤー復旧の要求情報
+ */
+export interface RestoreRequest {
+  /** 復旧対象ユーザーID */
+  restoreTargetId: number
+  /** 登録日時 */
+  registeredAt: string
+}
+
+/**
+ * プレイヤー復旧の結果情報
+ */
+export interface RestoreResult {
+  /** 処理日時 */
+  consumedAt: string
+}
+
+/**
  * 素材施設の生産ライン情報
  */
 export interface MarketProductionLine {
