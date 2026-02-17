@@ -91,6 +91,12 @@ export class UserBuildingEntity {
   favorite!: boolean
 
   /**
+   * 最終LvUp日時
+   */
+  @Column({ name: 'last_upgraded_at', type: 'datetime', nullable: true, default: null, comment: '最終LvUp日時' })
+  lastUpgradedAt!: Date | null
+
+  /**
    * 破棄日時
    */
   @Column({ name: 'disposed_at', type: 'datetime', nullable: true, default: null, comment: '破棄日時' })
